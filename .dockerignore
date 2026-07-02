@@ -1,0 +1,10 @@
+node_modules
+packages/*/node_modules
+packages/*/dist
+**/*.tsbuildinfo
+data
+.env
+.git
+.claude
+dev-dist
+*.log

@@ -1,0 +1,28 @@
+{
+  "name": "@dashboard/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dashboard/shared": "*",
+    "@fastify/static": "^8.0.4",
+    "@fastify/websocket": "^11.0.2",
+    "fastify": "^5.2.1",
+    "lowdb": "^7.0.1",
+    "tp-link-tapo-connect": "^2.0.15",
+    "tplink-smarthome-api": "^5.0.0",
+    "tuyapi": "^7.7.0",
+    "ws": "^8.18.0",
+    "zod": "^4.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.5.13",
+    "vitest": "^3.0.5"
+  }
+}

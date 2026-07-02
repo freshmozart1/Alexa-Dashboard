@@ -1,0 +1,42 @@
+/* Design tokens. The UI floats as translucent glass above the weather scene,
+   so surfaces are alpha colors and the accent is a warm lamp-glow amber —
+   a lit device glows like a lit lamp. */
+
+:root {
+  --font: 'Outfit Variable', system-ui, -apple-system, sans-serif;
+
+  --ink: #1d2733;
+  --muted: #5a6579;
+  --surface: rgba(255, 255, 255, 0.66);
+  --surface-strong: rgba(255, 255, 255, 0.85);
+  --line: rgba(29, 39, 51, 0.12);
+
+  --accent: #ffb84d;
+  --accent-deep: #f59e1b;
+  --accent-ink: #7a4d00;
+  --glow: rgba(255, 184, 77, 0.4);
+
+  --ok: #2f9e63;
+  --danger: #d94f46;
+  --offline: #98a2b3;
+
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 28px rgba(15, 30, 50, 0.12);
+
+  /* Fallback sky, visible until the 3D scene paints (and with reduced motion). */
+  --sky: linear-gradient(180deg, #8fbfe8 0%, #c9e0f2 55%, #e9f0f5 100%);
+}
+
+[data-theme='dark'] {
+  --ink: #e9eef6;
+  --muted: #9aa6b8;
+  --surface: rgba(13, 19, 29, 0.6);
+  --surface-strong: rgba(13, 19, 29, 0.85);
+  --line: rgba(233, 238, 246, 0.1);
+
+  --glow: rgba(255, 184, 77, 0.28);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+
+  --sky: linear-gradient(180deg, #0a1020 0%, #12203a 60%, #1a2334 100%);
+}

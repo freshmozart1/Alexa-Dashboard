@@ -1,0 +1,19 @@
+services:
+  dashboard:
+    build: .
+    # Host networking is REQUIRED for Kasa UDP-broadcast discovery and Tuya
+    # device lookup. It only truly works on a Linux Docker host — on macOS or
+    # Windows use the KASA_HOSTS / TAPO_HOSTS static-IP fallbacks instead and
+    # publish the port manually (see README "Docker" section).
+    network_mode: host
+    environment:
+      - PORT=3000
+      - ADAPTERS=${ADAPTERS:-kasa,tapo,tuya}
+      - TAPO_EMAIL=${TAPO_EMAIL:-}
+      - TAPO_PASSWORD=${TAPO_PASSWORD:-}
+      - KASA_HOSTS=${KASA_HOSTS:-}
+      - TAPO_HOSTS=${TAPO_HOSTS:-}
+    volumes:
+      # db.json lives here: rooms, device names, Tuya device credentials.
+      - ./data:/data
+    restart: unless-stopped
